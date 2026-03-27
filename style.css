@@ -1,0 +1,179 @@
+*{
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    text-decoration: none;
+}
+body{
+    font-family: Arial, Helvetica, sans-serif;
+}
+.input{
+    display: block;
+    width: 250px;
+    padding: 14px;
+    border-radius: 10px;
+    border: 1px solid rgb(155, 155, 155);
+    background-color: white;
+
+}
+.btn{
+    display: block;
+    background-color:  rgb(32, 190, 32);
+    color: white;
+    border: none;
+    padding: 14px;
+    border-radius: 10px;
+    transition:
+        background-color 150ms ease,
+        box-shadow 150ms ease,
+        transform 150ms ease;
+}
+.container{
+    max-width: 1000px;
+    margin: 100px auto;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 3vh;
+}
+.checkList__productForm{
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 30px;
+}
+.checkList__field{
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    label{
+        margin-bottom: 10px;
+    }
+}
+.checkList__btn{
+    align-self: flex-end;
+}
+.checkList__inp{
+    position: relative;
+    z-index: 2;
+    transition: 
+        border-color 300ms ease,
+        box-shadow 300ms ease;
+}
+.checkList__productList{
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+.checkList__erorr{
+    color: rgb(255, 255, 255);
+    font-size: 14px;
+    position: absolute;
+    z-index: 1;
+    transform: translateY(50px); 
+    transition: 
+        transform 300ms ease 300ms,
+        color 300ms ease 300ms;
+}
+.checkList__field.error>.checkList__inp{
+    border-color:  red;
+    box-shadow: inset 0 0 5px rgba(255, 0, 0, 0.523);
+    animation: drag 70ms 3 ease alternate;
+}
+.checkList__field.error>.checkList__erorr{
+    color: red;
+    transform: translateY(78px);
+}
+.checkList__field.pass>.checkList__inp{
+    border-color:  rgb(0, 255, 0);
+    box-shadow: inset 0 0 5px rgba(106, 255, 0, 0.523);
+}
+.checkList__field.pass>.checkList__erorr{
+    color: rgb(0, 255, 0);
+}
+.checkList__item{
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    box-shadow: 0 0 15px rgba(0, 0, 0, 0.287);
+    border-radius: 10px;
+    padding: 20px;
+    gap: 60px;
+}
+.checkList__item>.checkList__box:nth-child(3){
+    margin-left: auto;
+}
+.checkList__text{
+    font-weight: 800;
+    font-size: 24px;
+}
+.checkList__span{
+    display: block;
+    color: rgb(152, 152, 152);
+    font-size: 14px;
+    margin-bottom: 8px;
+}
+.checkList__counter{
+    font-size: 32px;
+    font-weight: 700;
+}
+.checkList__box:last-child{
+    display: flex;
+    gap: 10px;
+}
+@keyframes drag{
+    0%{
+        transform: translateX(-10px);
+    }
+    100%{
+        transform: translateX(10px);
+    }
+}
+.checkList__deleteBtn{
+    background-color: rgb(200, 66, 66);
+}
+
+@media(hover:hover) and (pointer: fine){
+    .btn:hover{
+        background-color:  rgb(78, 198, 78);
+        box-shadow: 0 0 5px rgb(78, 198, 78);
+        transform: scale(1.05);
+    }
+    .checkList__deleteBtn:hover{
+        background-color:  rgb(216, 82, 82);
+        box-shadow: 0 0 5px rgba(252, 13, 13, 0.548);
+    }
+}
+.btn:active{
+    background-color:  rgb(36, 91, 36);
+    box-shadow: 0 0 5px rgba(78, 198, 78, 0);
+    transform: scale(1);
+}
+.checkList__deleteBtn:active{
+    background-color:  rgb(111, 32, 32);
+}
+.checkList__total{
+    display: flex;
+    background-color: rgb(84, 81, 81);
+    color: white;
+    padding: 15px;
+    border-radius: 10px;
+    font-weight: 400;
+    font-size: 24px;
+}
+.checkList__totalPrice{
+    display: block;
+    margin-left: auto;
+    font-weight: 600;
+}
+@media(max-width:500px) {
+
+    .checkList__box{
+        width: 100%;
+    }
+    .checkList__item{
+        gap: 20px;
+    }
+}
